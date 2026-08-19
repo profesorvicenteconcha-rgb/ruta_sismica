@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌍 Ruta Sísmica · Escuela Normal Superior</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #eef4f8;
+      color: #0b2a3b;
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 2.5rem;
+      box-shadow: 0 16px 40px rgba(0, 20, 40, 0.12);
+      border-top: 8px solid #0f5c5f;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #dce7f0;
+      padding-bottom: 1.4rem;
+    }
+    .header h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #003b3d;
+    }
+    .header .sub {
+      font-size: 1.2rem;
+      color: #2b6d70;
+      margin-top: 0.3rem;
+    }
+    .intro {
+      background: #f2f9fc;
+      border-radius: 1.5rem;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.2rem;
+      border-left: 6px solid #0088b0;
+    }
+    .intro p {
+      margin-bottom: 0.6rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .card-nivel {
+      background: #f8fcfb;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      border: 2px solid #dfe9ef;
+      transition: 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .card-nivel:hover {
+      border-color: #0f5c5f;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 40, 60, 0.08);
+      transform: translateY(-4px);
+    }
+    .card-nivel .emoji-big {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .card-nivel .grado {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #003b3d;
+    }
+    .card-nivel .rol {
+      font-weight: 600;
+      color: #1f6888;
+      font-size: 1rem;
+    }
+    .card-nivel .desc {
+      font-size: 0.9rem;
+      color: #3b5b7a;
+      margin-top: 0.4rem;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid #dce7f0;
+      font-size: 0.9rem;
+      color: #3b5b7a;
+    }
+    @media (max-width: 550px) {
+      body { padding: 0.8rem; }
+      .container { padding: 1.5rem; }
+      .header h1 { font-size: 1.8rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1>🌍 Ruta Sísmica</h1>
+    <div class="sub">Explora el terremoto del 10 de agosto desde la ciencia y la tecnología</div>
+  </header>
+
+  <div class="intro">
+    <p><strong>¡Hola, comunidad cervantina!</strong> 🤝</p>
+    <p>El 10 de agosto todos vivimos un momento intenso. En esta página hemos preparado <strong>cuatro estaciones de aprendizaje</strong>, cada una con un enfoque diferente. No importa el grado en el que estés: elige la que más te intrigue.</p>
+    <p><em>💡 Sugerencia: si eres de 6° o 7°, empieza por las primeras; si eres de 8° o 10°, tal vez quieras ir directo a los desafíos tecnológicos o de gestión del riesgo. ¡Tú decides el orden!</em></p>
+  </div>
+
+  <div class="grid">
+    <a href="grado6.html" class="card-nivel">
+      <span class="emoji-big">🔍</span>
+      <div class="grado">6° Grado</div>
+      <div class="rol">Explorador</div>
+      <div class="desc">¿Qué pasó? La Tierra, las placas y por qué tembló.</div>
+    </a>
+    <a href="grado7.html" class="card-nivel">
+      <span class="emoji-big">📡</span>
+      <div class="grado">7° Grado</div>
+      <div class="rol">Ingeniero de Datos</div>
+      <div class="desc">La ruta de la alerta: sensores, nube y antenas.</div>
+    </a>
+    <a href="grado8.html" class="card-nivel">
+      <span class="emoji-big">🌊</span>
+      <div class="grado">8° Grado</div>
+      <div class="rol">Arquitecto de Redes</div>
+      <div class="desc">Ondas, latencia y conversión analógico-digital.</div>
+    </a>
+    <a href="grado10.html" class="card-nivel">
+      <span class="emoji-big">🧠</span>
+      <div class="grado">10° Grado</div>
+      <div class="rol">Director de Gestión</div>
+      <div class="desc">SIG, IA, vulnerabilidad y plan comunitario.</div>
+    </a>
+  </div>
+
+  <div style="background:#e2f0f5; border-radius:1.2rem; padding:1rem 1.6rem; text-align:center; margin-top:0.5rem;">
+    📌 <strong>Recuerda:</strong> Cada estación es independiente. Puedes visitarlas en el orden que quieras y volver a esta página cuando desees.
+  </div>
+
+  <div class="footer">
+    <p>👨‍🏫 Tecnología e Informática · Institución Educativa Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí, Valle</p>
+  </div>
+</div>
+</body>
+</html>

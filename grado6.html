@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌍 ¿Por qué tembló? Tu celular lo sabía</title>
+  <style>
+    /* ----- ESTILOS GENERALES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #f0f7fb;
+      color: #1e2f4e;
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 12px 30px rgba(0, 20, 40, 0.12);
+    }
+
+    /* ----- ENCABEZADO ----- */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 4px solid #ffb74d;
+      padding-bottom: 1.2rem;
+    }
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0b2b4a;
+    }
+    .header h1 span {
+      background: #ffb74d;
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 1.6rem;
+    }
+    .header .sub {
+      font-size: 1.1rem;
+      color: #2c5778;
+      margin-top: 0.3rem;
+    }
+
+    /* ----- TARJETAS / SECCIONES ----- */
+    .card {
+      background: #f9fcff;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 1.8rem;
+      border-left: 6px solid #4a90d9;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      transition: 0.2s;
+    }
+    .card:hover {
+      background: #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 40, 80, 0.06);
+    }
+    .card.orange {
+      border-left-color: #ff9f4b;
+    }
+    .card.green {
+      border-left-color: #3bb07c;
+    }
+    .card.purple {
+      border-left-color: #8b6bc9;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #17436b;
+    }
+    h2 .emoji-big {
+      font-size: 2rem;
+    }
+    h3 {
+      font-size: 1.2rem;
+      margin: 1.2rem 0 0.4rem;
+      color: #1e4a72;
+    }
+    p {
+      margin-bottom: 0.8rem;
+    }
+    ul, ol {
+      padding-left: 1.6rem;
+      margin: 0.6rem 0 0.8rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .highlight-box {
+      background: #e5eff9;
+      border-radius: 1rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      border: 1px dashed #4a90d9;
+    }
+    .highlight-box strong {
+      color: #003366;
+    }
+
+    /* ----- ACTIVIDADES Y PREGUNTAS ----- */
+    .pregunta {
+      background: #f2f0fa;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.6rem;
+      margin: 1rem 0;
+      border-left: 5px solid #7c5cbf;
+    }
+    .pregunta p:first-child {
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .pregunta .autor {
+      font-size: 0.9rem;
+      color: #4a4f6a;
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    .btn-tarea {
+      display: inline-block;
+      background: #1f6e9e;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      margin-top: 0.6rem;
+      border: none;
+      cursor: default;
+      background: #1a5a85;
+    }
+
+    /* ----- PIE ----- */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid #dde7f0;
+      font-size: 0.9rem;
+      color: #3b5b7a;
+    }
+    .footer .emoji {
+      font-size: 1.4rem;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 550px) {
+      body { padding: 0.8rem; }
+      .container { padding: 1.2rem; }
+      .header h1 { font-size: 1.7rem; }
+      h2 { font-size: 1.4rem; }
+      .card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ========== ENCABEZADO ========== -->
+  <header class="header">
+    <h1>
+      🌍 ¿Por qué tembló?<br />
+      <span>Tu celular lo sabía</span>
+    </h1>
+    <div class="sub">📱 Terremoto 7.4 – 10 de agosto de 2026</div>
+  </header>
+
+  <p style="font-size:0.9rem;"><a href="index.html">← Volver al portal de exploración</a></p>
+
+  <!-- ========== SALUDO ========== -->
+  <div class="card">
+    <h2><span class="emoji-big">👋</span> ¡Hola, explorador cervantino!</h2>
+    <p>
+      Seguro que el 10 de agosto no lo olvidarás. Fue un día en el que la tierra se movió y todos sentimos miedo. 
+      Pero, ¿sabes qué? Ese mismo día, <strong>pasó algo increíble</strong>: muchos de ustedes o sus familias 
+      recibieron un mensaje en el celular <strong>¡antes de que el piso comenzara a temblar!</strong> 📱
+    </p>
+    <p>
+      ¿Cómo es posible? Eso no es magia, es <strong>ciencia y tecnología</strong> trabajando para protegernos. 
+      En esta página, vamos a descubrir juntos ese secreto.
+    </p>
+  </div>
+
+  <!-- ========== EL MISTERIO DE LA ALERTA ========== -->
+  <div class="card orange">
+    <h2><span class="emoji-big">📡</span> El misterio de la alerta</h2>
+    <p><strong>¿Tu celular tiene superpoderes?</strong> No, no es un superpoder. Pero tu celular tiene algo mejor: 
+      <strong>sensores súper sensibles</strong> (como un "ojo" que siente los movimientos).</p>
+
+    <div class="highlight-box">
+      <strong>Así funciona el sistema que te alertó:</strong>
+      <ol>
+        <li><strong>La Tierra se estira:</strong> Cuando las placas tectónicas (como gigantescos rompecabezas de la Tierra) rozan entre sí, liberan energía. Primero viajan las <strong>ondas P</strong>, que son rápidas pero no tan dañinas.</li>
+        <li><strong>El "Ojo" del Celular:</strong> Los sensores de muchos celulares detectan esa vibración inicial y avisan a un sistema central.</li>
+        <li><strong>La Alerta que Viaja a la Velocidad de la Luz:</strong> El sistema calcula que se viene un temblor fuerte y <strong>envía la alerta a otros celulares en milisegundos</strong> (¡más rápido que el propio temblor!). Por eso, a veces, te llega el mensaje <strong>segundos antes</strong> de que sientas el movimiento fuerte.</li>
+      </ol>
+    </div>
+
+    <h3>⏱️ ¿Para qué sirven esos segundos?</h3>
+    <p>Esos segundos son como un "superpoder de preparación". En el tiempo que te da la alerta (pueden ser desde 10 hasta 60 segundos), tú y tu familia pueden hacer cosas muy importantes:</p>
+    <ul>
+      <li><strong>Agacharse, cubrirse y sujetarse</strong> – Buscar un lugar seguro.</li>
+      <li><strong>Cerrar la llave del gas</strong> – Evitar fugas.</li>
+      <li><strong>Abrir la puerta</strong> – Para no quedar encerrados.</li>
+      <li><strong>Alejarse de ventanas</strong> y objetos que puedan caer.</li>
+    </ul>
+  </div>
+
+  <!-- ========== DOS PREGUNTAS CLAVE (REFLEXIÓN) ========== -->
+  <div class="card purple">
+    <h2><span class="emoji-big">🧠</span> Dos preguntas para tu mente curiosa</h2>
+    <p>No necesitas responderlas ahora mismo. Solo <strong>piensa en ellas</strong> mientras observas tu casa o hablas con tu familia. La ciencia empieza con preguntas, no con respuestas.</p>
+
+    <div class="pregunta">
+      <p>✏️ <strong>Pregunta 1:</strong> Si pudieras dibujar en una hoja cómo se movió tu casa durante el terremoto, ¿cómo sería ese dibujo? ¿Qué forma tendrían las líneas?</p>
+      <div class="autor">— Piensa en las curvas, los saltos, los vaivenes…</div>
+    </div>
+
+    <div class="pregunta">
+      <p>🔍 <strong>Pregunta 2:</strong> De todo lo que pasó el 10 de agosto, escoge <strong>UNA sola cosa</strong> que te gustaría saber cómo funcionó o por qué pasó. ¿Cuál es esa pregunta que te quedó en la cabeza?</p>
+      <div class="autor">— Puede ser sobre la alerta, el sonido, la tierra, o lo que tú quieras.</div>
+    </div>
+  </div>
+
+  <!-- ========== ACTIVIDAD PRÁCTICA: CONFIGURACIÓN DEL CELULAR ========== -->
+  <div class="card green">
+    <h2><span class="emoji-big">📲</span> Tu misión en casa</h2>
+    <p><strong>Investiga en tu celular (o con ayuda de tu familia)</strong> si las alertas de emergencia están activadas.</p>
+    <ul>
+      <li><strong>En Android:</strong> Ve a <em>Configuración → Seguridad y emergencia → Alertas de Terremotos</em>.</li>
+      <li><strong>En iPhone:</strong> Ve a <em>Configuración → Notificaciones → Alertas de Emergencia</em>.</li>
+    </ul>
+    <p>💡 <strong>Bonus:</strong> Si encuentras la opción, revisa si también están activadas las alertas de tsunami o de peligro extremo.</p>
+    <div style="background:#eaf6e9; border-radius:1rem; padding:0.6rem 1rem; margin-top:0.6rem;">
+      ✅ <strong>Compromiso:</strong> Cuando vuelvas a clases, cuéntanos qué descubriste y si tu familia ya sabía de esta función.
+    </div>
+  </div>
+
+  <!-- ========== DESAFÍO OPCIONAL: SISMÓGRAFO CASERO ========== -->
+  <div class="card" style="border-left-color: #d97747;">
+    <h2><span class="emoji-big">🔬</span> Reto adicional (si te animas)</h2>
+    <p><strong>Construye un "sismógrafo de mesa"</strong> con materiales que tengas en casa:</p>
+    <ul>
+      <li>Un vaso o un frasco.</li>
+      <li>Un marcador o lápiz atado con una cuerda al vaso (que quede colgando).</li>
+      <li>Una tira larga de papel (puede ser de cocina o de cuaderno).</li>
+    </ul>
+    <p>Pide a alguien en casa que mueva suavemente la mesa (simulando un temblor) mientras tú arrastras el papel debajo del marcador. <strong>¡Verás cómo el movimiento se convierte en un dibujo!</strong></p>
+    <p>📸 Si quieres, toma una foto de tu dibujo y la compartimos después en clase.</p>
+  </div>
+
+  <!-- ========== CIERRE ========== -->
+  <div class="card" style="border-left-color: #c44569; background: #fef6f7;">
+    <h2><span class="emoji-big">💪</span> Recuerda</h2>
+    <p>
+      Las alertas son una ayuda, pero lo más importante es tener un <strong>plan familiar</strong> y saber qué hacer cuando suena la alarma. 
+      La ciencia no es para tener miedo, <strong>es para estar preparados</strong>. 
+    </p>
+    <p style="font-size:1.2rem; font-weight:600; color:#1e4a72;">
+      ¡Tú ya eres parte de la solución! 🌟
+    </p>
+  </div>
+
+  <div style="background:#f0f4fa; border-radius:1.2rem; padding:1rem 1.6rem; margin-top:2rem; text-align:center;">
+  <p><strong>🔗 Otras estaciones de aprendizaje:</strong></p>
+  <p>
+    <a href="grado7.html">📡 7° - Ingeniería de la alerta</a> ·
+    <a href="grado8.html">🌊 8° - Ondas y redes</a> ·
+    <a href="grado10.html">🧠 10° - Gestión del riesgo</a>
+  </p>
+</div>
+   
+  
+  <!-- ========== PIE DE PÁGINA ========== -->
+
+  <div class="footer">
+    <p>
+      <span class="emoji">👩‍🏫</span> Creado para los estudiantes de 6° grado<br />
+      Institución Educativa Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí<br />
+      <span style="font-size:0.8rem;">Tecnología e Informática · Post-sismo 2026</span>
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
