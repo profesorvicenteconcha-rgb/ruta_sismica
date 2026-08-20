@@ -155,6 +155,55 @@
       h2 { font-size: 1.4rem; }
       .card { padding: 1rem; }
     }
+
+    /* Estilos para el podcast */
+.podcast-section {
+    border-radius: 18px;
+    padding: 1.5rem 1.8rem;
+    color: white;
+    transition: transform 0.2s;
+}
+.podcast-section:hover {
+    transform: translateY(-2px);
+}
+.podcast-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.podcast-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: white;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    padding: 4px;
+}
+.podcast-descripcion {
+    color: rgba(255,255,255,0.95);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 8px 0 12px 0;
+    background: rgba(0,0,0,0.08);
+    padding: 10px 16px;
+    border-radius: 12px;
+    backdrop-filter: blur(2px);
+}
+.podcast-player audio {
+    width: 100%;
+    height: 48px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    padding: 0 6px;
+}
+.podcast-player audio::-webkit-media-controls-panel {
+    background: rgba(255,255,255,0.25);
+    border-radius: 30px;
+}
+    
   </style>
 </head>
 <body>
@@ -287,6 +336,31 @@
       escucharás <strong>ciencia aplicada</strong>.
     </p>
   </div>
+
+  <!-- PODCAST: GRADO 7° (Ingeniero - Color Diferenciado) -->
+<div class="podcast-section" style="background: linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%); margin-bottom: 20px; box-shadow: 0 4px 15px rgba(72, 198, 239, 0.3);">
+    <div class="podcast-header">
+        <svg class="podcast-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/>
+        </svg>
+        <div style="display: flex; flex-direction: column;">
+            <h3 style="color: white; margin: 0;">🎧 Podcast: Nivel Ingeniero</h3>
+            <p style="color: rgba(255,255,255,0.9); margin: 0; font-size: 0.85em; font-weight: bold;">Recomendado para Grado 7°</p>
+        </div>
+    </div>
+    
+    <p class="podcast-descripcion">
+        ¿Cómo hace tu celular para saber que viene un temblor antes de que ocurra? En este podcast, exploramos la cadena tecnológica completa: desde la falla geológica hasta la alerta en tu pantalla. Ideal para entender el poder del Big Data, las redes de comunicación y cómo los algoritmos salvan vidas.
+    </p>
+    
+    <div class="podcast-player">
+        <audio controls preload="metadata">
+            <source src="audio/septimo.mp3" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+    </div>
+</div>
+  
 
   <div class="card" style="border-left-color: #0b4f6c; background: #f2f8fe; margin-top: 2rem; padding: 1.5rem 2rem;">
   <h2 style="font-size: 1.4rem; color: #0a3a52;">🔗 Explora otras estaciones</h2>
