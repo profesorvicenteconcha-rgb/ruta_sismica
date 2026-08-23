@@ -87,8 +87,63 @@
     background: rgba(255,255,255,0.25);
     border-radius: 30px;
 }
+
+    /* ----- BARRA DE NAVEGACIÓN SUPERIOR ----- */
+    .top-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -1rem;
+      margin-bottom: 2rem;
+      padding: 0.8rem 1.2rem;
+      background: #f4f8fb;
+      border-radius: 12px;
+      border: 1px solid #dce5ec;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-back {
+      text-decoration: none;
+      color: #1e4a72;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.2s;
+    }
+    .btn-back:hover {
+      transform: translateX(-5px);
+      color: #0b4f6c;
+    }
+    .btn-download-top {
+      text-decoration: none;
+      background: #d97706; 
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-download-top:hover {
+      background: #b45309;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.4);
+    }
+    @media (max-width: 550px) {
+      .top-nav-bar { flex-direction: column; align-items: stretch; text-align: center; }
+      .btn-back { justify-content: center; padding-bottom: 0.6rem; border-bottom: 1px solid #dce5ec; }
+      .btn-download-top { justify-content: center; }
+    }
+
   </style>
 </head>
+
 <body>
 <div class="container">
   <header class="header">
@@ -96,9 +151,11 @@
     <div class="sub">🌎 Gestión integral del riesgo con tecnología avanzada • Cierre de Ciclo</div>
   </header>
 
-  <p style="margin-top: -0.8rem; margin-bottom: 1.5rem; font-size: 0.95rem;">
-    <a href="index.html" style="text-decoration: none; color: #003b3d; font-weight: 600;">← Volver al portal de exploración</a>
-  </p>
+  <!-- BARRA DE NAVEGACIÓN Y DESCARGA -->
+  <div class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal de exploración</a>
+    <a href="pdf/grado10.pdf" download class="btn-download-top">📄 Descargar Guía (PDF)</a>
+  </div>
 
   <div class="card">
     <h2>👨‍💼 ¡Hola, Director de Gestión del Riesgo!</h2>
@@ -129,6 +186,22 @@
     </ul>
     <div class="reto-box">
       <strong>📊 Desafío de datos:</strong> Imagina que tienes datos de 5 barrios de Guacarí (tipo de suelo y distancia al epicentro). Propón un <strong>modelo simple de ponderación</strong>: asigna un peso a la distancia (ej. 60%) y al tipo de suelo (ej. 40%) para calcular un "Índice de Vulnerabilidad". Escribe tu fórmula en el cuaderno.
+    </div>
+  </div>
+
+  <!-- ===== NUEVA TARJETA: KIT DE EMERGENCIA TECNOLÓGICO ===== -->
+  <div class="card" style="border-left-color: #0284c7; background: #f4fafe;">
+    <h2 style="color: #0369a1;"><span class="emoji-big">🎒</span> Tu Kit de Emergencia Tecnológico</h2>
+    <p>En la gestión del riesgo siempre pensamos en el botiquín tradicional (agua, linterna, vendas). Pero en pleno 2026, <strong>tu celular es una línea de vida</strong>, siempre y cuando esté preparado correctamente para operar en una emergencia.</p>
+    <p>Como Director de Gestión, asegúrate de que tu familia cuente con este "Kit Tecnológico":</p>
+    <ul>
+      <li><strong>📻 Radio FM sin internet:</strong> Muchos celulares tienen un chip de radio FM que no consume datos ni Wi-Fi. <em>Ojo:</em> necesitas tener a la mano audífonos de cable, ¡porque funcionan como la antena!</li>
+      <li><strong>🔋 Energía de respaldo:</strong> Baterías externas (Power Banks) cargadas al 100% y cables en buen estado, siempre guardados en tu mochila de emergencia.</li>
+      <li><strong>🗺️ Mapas Offline:</strong> Durante un sismo fuerte, las redes móviles suelen colapsar. Descarga previamente el mapa de Guacarí y sus alrededores en <em>Google Maps</em> para usarlo sin conexión.</li>
+      <li><strong>🚨 Contactos ICE (En Caso de Emergencia):</strong> Configura los datos médicos (tipo de sangre, alergias) y contactos de tus padres en la <em>pantalla de bloqueo</em> del celular. Así los rescatistas podrán verlos sin necesidad de saber la contraseña.</li>
+    </ul>
+    <div class="reto-box" style="border-color: #bae6fd; background: #e0f2fe;">
+      <strong>✅ Tarea rápida en casa:</strong> Revisa tu celular (o el de un adulto en tu familia) y ayúdale a configurar los "Contactos de Emergencia" en la pantalla de bloqueo. ¡Esta pequeña acción salva vidas!
     </div>
   </div>
 

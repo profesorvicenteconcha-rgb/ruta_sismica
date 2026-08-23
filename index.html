@@ -1,159 +1,523 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🌍 Ruta Sísmica · Escuela Normal Superior</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta Sísmica - Portal de Exploración</title>
+  
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ESTILOS GENERALES Y DE DISEÑO */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
     body {
-      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-      background: #eef4f8;
-      color: #0b2a3b;
-      padding: 1.5rem;
-      line-height: 1.6;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: #eef2f7;
+      color: #1e2f4e;
+      padding: 2rem 1.5rem;
     }
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 2rem;
-      padding: 2.5rem;
-      box-shadow: 0 16px 40px rgba(0, 20, 40, 0.12);
-      border-top: 8px solid #0f5c5f;
-    }
-    .header {
+    
+    /* ENCABEZADO Y DATOS INSTITUCIONALES */
+    .header-index {
       text-align: center;
       margin-bottom: 2rem;
-      border-bottom: 2px solid #dce7f0;
-      padding-bottom: 1.4rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
     }
-    .header h1 {
-      font-size: 2.6rem;
-      font-weight: 700;
-      color: #003b3d;
+    .header-index h1 {
+      font-size: 2.5rem;
+      color: #0b4f6c;
+      margin-bottom: 0.8rem;
+      font-weight: 800;
     }
-    .header .sub {
-      font-size: 1.2rem;
-      color: #2b6d70;
-      margin-top: 0.3rem;
+    
+    .info-institucional {
+      background: #ffffff;
+      border: 1px solid #d0e0ed;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      color: #2c5a7a;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
     }
-    .intro {
-      background: #f2f9fc;
+    .info-institucional strong {
+      color: #0b4f6c;
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    /* MENSAJE SOCIOAFECTIVO */
+    .mensaje-afectivo {
+      background: #eaf6f0;
+      border-left: 5px solid #3bb07c;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2.5rem;
+      color: #1a5238;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      box-shadow: 0 4px 10px rgba(59, 176, 124, 0.1);
+      text-align: left;
+    }
+    .mensaje-afectivo strong {
+      color: #0d4026;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* PANEL DE DATOS DEL EVENTO */
+    .panel-evento {
+      background: #114e4e; 
       border-radius: 1.5rem;
-      padding: 1.5rem 2rem;
-      margin-bottom: 2.2rem;
-      border-left: 6px solid #0088b0;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2rem;
+      box-shadow: 0 10px 25px rgba(17, 78, 78, 0.2);
     }
-    .intro p {
-      margin-bottom: 0.6rem;
+    .dato-item {
+      text-align: center;
     }
+    .dato-valor {
+      color: #7de0b4; 
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .dato-etiqueta {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    /* INSTRUCCIÓN ANIMADA */
+    .instruccion {
+      display: inline-block;
+      background: #ffb74d;
+      color: #000;
+      padding: 0.6rem 2rem;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(255, 183, 77, 0.4);
+      animation: latido 2s infinite;
+      margin-bottom: 1rem;
+    }
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    /* CONTENEDOR GRID PARA LAS TARJETAS */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-      margin: 2rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      max-width: 1100px;
+      margin: 0 auto;
     }
+
+    /* ESTILOS DE LAS TARJETAS */
     .card-nivel {
       background: #f8fcfb;
       border-radius: 1.5rem;
-      padding: 1.5rem 1.2rem;
+      padding: 1.5rem;
       text-align: center;
       border: 2px solid #dfe9ef;
-      transition: 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
+      transition: all 0.3s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
     .card-nivel:hover {
       border-color: #0f5c5f;
       background: #ffffff;
-      box-shadow: 0 8px 20px rgba(0, 40, 60, 0.08);
-      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(0, 40, 60, 0.15);
+      transform: translateY(-6px);
     }
-    .card-nivel .emoji-big {
-      font-size: 3rem;
+    
+    .card-main-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+    .card-main-link .emoji-big {
+      font-size: 3.5rem;
       display: block;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
+      transition: transform 0.2s;
     }
-    .card-nivel .grado {
-      font-weight: 700;
-      font-size: 1.3rem;
+    .card-nivel:hover .emoji-big {
+      transform: scale(1.1);
+    }
+    .card-main-link .grado {
+      font-weight: 800;
+      font-size: 1.6rem;
       color: #003b3d;
     }
-    .card-nivel .rol {
-      font-weight: 600;
+    .card-main-link .rol {
+      font-weight: 700;
       color: #1f6888;
       font-size: 1rem;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
-    .card-nivel .desc {
-      font-size: 0.9rem;
-      color: #3b5b7a;
-      margin-top: 0.4rem;
+    .card-main-link .desc {
+      font-size: 0.95rem;
+      color: #4a6b8c;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
     }
-    .footer {
+
+    .btn-entrar {
+      display: block;
+      background: #0f5c5f;
+      color: white !important;
+      padding: 0.8rem 1rem;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 0.95rem;
       text-align: center;
-      margin-top: 2.5rem;
-      padding-top: 1.2rem;
-      border-top: 2px solid #dce7f0;
-      font-size: 0.9rem;
-      color: #3b5b7a;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(15, 92, 95, 0.3);
+      transition: all 0.2s;
+      width: 100%;
     }
-    @media (max-width: 550px) {
-      body { padding: 0.8rem; }
-      .container { padding: 1.5rem; }
-      .header h1 { font-size: 1.8rem; }
+    .card-nivel:hover .btn-entrar {
+      background: #ffb74d;
+      color: #000 !important;
+      box-shadow: 0 6px 20px rgba(255, 183, 77, 0.4);
+    }
+
+    /* ENLACES DE RECURSOS */
+    .resource-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-top: 1rem;
+      border-top: 2px dashed #cedee0;
+    }
+    .resource-links-title {
+      font-size: 0.75rem;
+      color: #7a9496;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .btn-resource {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-pdf-item { background: #e2eff2; color: #0f5c5f; }
+    .btn-pdf-item:hover { background: #d0e4e8; }
+    .btn-img-item { background: #e2f0d9; color: #2e5b1e; }
+    .btn-img-item:hover { background: #cce3be; }
+    .btn-audio-item { background: #f3e5f5; color: #6a1b9a; }
+    .btn-audio-item:hover { background: #e1bee7; }
+
+    /* BANNER FAKE NEWS (NUEVO) */
+    .fake-news-banner {
+      max-width: 900px;
+      margin: 3.5rem auto 1rem auto;
+      background: #fff5f5;
+      border-left: 6px solid #e53e3e;
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 6px 15px rgba(229, 62, 62, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .fake-news-icon {
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+    .fake-news-content h3 {
+      color: #c53030;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .fake-news-content p {
+      color: #4a5568;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .fake-news-content strong {
+      color: #9b2c2c;
+    }
+
+    /* SECCIÓN DE PREGUNTAS FRECUENTES (FAQ) */
+    .faq-container {
+      max-width: 900px;
+      margin: 2rem auto 1rem auto;
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 10px 25px rgba(0, 40, 60, 0.05);
+      border-top: 6px solid #ffb74d;
+    }
+    .faq-container h3 {
+      color: #0b4f6c;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .faq-item {
+      margin-bottom: 1rem;
+      border: 1px solid #d0e0ed;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8faff;
+    }
+    .faq-item summary {
+      padding: 1.2rem 1.5rem;
+      font-weight: 700;
+      color: #1e2f4e;
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      transition: background 0.2s;
+      outline: none;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item summary:hover {
+      background: #eaf1f7;
+    }
+    .faq-item summary::after {
+      content: "▼";
+      position: absolute;
+      right: 1.5rem;
+      color: #0b4f6c;
+      font-size: 0.9rem;
+      transition: transform 0.3s ease;
+    }
+    .faq-item[open] summary::after {
+      transform: rotate(-180deg);
+    }
+    .faq-item p {
+      padding: 0 1.5rem 1.2rem 1.5rem;
+      color: #4a6b8c;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* PIE DE PÁGINA */
+    .footer-index {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #dce7f2;
+      font-size: 0.9rem;
+      color: #5a758f;
+    }
+
+    /* RESPONSIVE MÓVIL */
+    @media (max-width: 650px) {
+      .header-index h1 { font-size: 2rem; }
+      .panel-evento { 
+        grid-template-columns: 1fr; 
+        gap: 1.5rem;
+      }
+      .fake-news-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+        gap: 1rem;
+      }
       .grid { grid-template-columns: 1fr; }
+      .faq-container { padding: 1.5rem; }
     }
   </style>
 </head>
 <body>
-<div class="container">
-  <header class="header">
-    <h1>🌍 Ruta Sísmica</h1>
-    <div class="sub">Explora el terremoto del 10 de agosto desde la ciencia y la tecnología</div>
+
+  <header class="header-index">
+    <h1>🌍 Proyecto Ruta Sísmica</h1>
+    
+    <!-- CUADRO DE INFORMACIÓN INSTITUCIONAL -->
+    <div class="info-institucional">
+      <strong>I.E. Escuela Normal Superior Miguel de Cervantes Saavedra</strong>
+      Asignatura: Tecnología e Informática<br>
+      Profesor: José Vicente Concha Escobar
+    </div>
+
+    <!-- MENSAJE SOCIOAFECTIVO -->
+    <div class="mensaje-afectivo">
+      <strong><span>🫂</span> Nos cuidamos en familia</strong>
+      Mientras las instalaciones de nuestra Escuela Normal son evaluadas para garantizar un regreso totalmente seguro, seguiremos aprendiendo unidos. Estas actividades están diseñadas para que las explores desde la seguridad de tu hogar, a tu propio ritmo.
+    </div>
+
+    <!-- PANEL DE DATOS DEL EVENTO -->
+    <div class="panel-evento">
+      <div class="dato-item">
+        <div class="dato-valor">10 de Agosto, 2026</div>
+        <div class="dato-etiqueta">Evento Sísmico de Referencia</div>
+      </div>
+      <div class="dato-item">
+        <div class="dato-valor">San José del Palmar</div>
+        <div class="dato-etiqueta">Epicentro Cercano</div>
+      </div>
+      <div class="dato-item">
+        <div class="dato-valor">~110 km</div>
+        <div class="dato-etiqueta">Distancia Recta a Guacarí</div>
+      </div>
+      <div class="dato-item">
+        <div class="dato-valor">~27.5 seg</div>
+        <div class="dato-etiqueta">Llegada Onda S (Dañina)</div>
+      </div>
+    </div>
+
+    <div class="instruccion">👇 Haz clic en el botón de tu grado para ingresar 👇</div>
   </header>
 
-  <div class="intro">
-    <p><strong>¡Hola, comunidad cervantina!</strong> 🤝</p>
-    <p>El 10 de agosto todos vivimos un momento intenso. En esta página hemos preparado <strong>cuatro estaciones de aprendizaje</strong>, cada una con un enfoque diferente. No importa el grado en el que estés: elige la que más te intrigue.</p>
-    <p><em>💡 Sugerencia: si eres de 6° o 7°, empieza por las primeras; si eres de 8° o 10°, tal vez quieras ir directo a los desafíos tecnológicos o de gestión del riesgo. ¡Tú decides el orden!</em></p>
-  </div>
-
+  <!-- TARJETAS DE GRADO -->
   <div class="grid">
-    <a href="grado6.html" class="card-nivel">
-      <span class="emoji-big">🔍</span>
-      <div class="grado">6° Grado</div>
-      <div class="rol">Explorador</div>
-      <div class="desc">¿Qué pasó? La Tierra, las placas y por qué tembló.</div>
-    </a>
-    <a href="grado7.html" class="card-nivel">
-      <span class="emoji-big">📡</span>
-      <div class="grado">7° Grado</div>
-      <div class="rol">Ingeniero de Datos</div>
-      <div class="desc">La ruta de la alerta: sensores, nube y antenas.</div>
-    </a>
-    <a href="grado8.html" class="card-nivel">
-      <span class="emoji-big">🌊</span>
-      <div class="grado">8° Grado</div>
-      <div class="rol">Arquitecto de Redes</div>
-      <div class="desc">Ondas, latencia y conversión analógico-digital.</div>
-    </a>
-    <a href="grado10.html" class="card-nivel">
-      <span class="emoji-big">🧠</span>
-      <div class="grado">10° Grado</div>
-      <div class="rol">Director de Gestión</div>
-      <div class="desc">SIG, IA, vulnerabilidad y plan comunitario.</div>
-    </a>
+
+    <!-- 6° GRADO -->
+    <div class="card-nivel">
+      <a href="grado6.html" class="card-main-link">
+        <span class="emoji-big">🔍</span>
+        <div class="grado">6° Grado</div>
+        <div class="rol">Explorador</div>
+        <div class="desc">¿Qué pasó? La Tierra, las placas y por qué tembló.</div>
+        <span class="btn-entrar">🚀 Iniciar misión en casa</span>
+      </a>
+      <div class="resource-links">
+        <div class="resource-links-title">Descargas:</div>
+        <a href="pdf/grado6.pdf" download class="btn-resource btn-pdf-item">📄 Guía (PDF)</a>
+        <a href="img/infografia_6.png" target="_blank" class="btn-resource btn-img-item">🖼️ Infografía (PNG)</a>
+        <a href="audio/sexto.mp3" download class="btn-resource btn-audio-item">🎧 Podcast (MP3)</a>
+      </div>
+    </div>
+
+    <!-- 7° GRADO -->
+    <div class="card-nivel">
+      <a href="grado7.html" class="card-main-link">
+        <span class="emoji-big">📡</span>
+        <div class="grado">7° Grado</div>
+        <div class="rol">Ingeniero de Datos</div>
+        <div class="desc">La ruta de la alerta: sensores, nube y antenas.</div>
+        <span class="btn-entrar">🚀 Iniciar misión en casa</span>
+      </a>
+      <div class="resource-links">
+        <div class="resource-links-title">Descargas:</div>
+        <a href="pdf/grado7.pdf" download class="btn-resource btn-pdf-item">📄 Guía (PDF)</a>
+        <a href="img/infografia_7.png" target="_blank" class="btn-resource btn-img-item">🖼️ Infografía (PNG)</a>
+        <a href="audio/septimo.mp3" download class="btn-resource btn-audio-item">🎧 Podcast (MP3)</a>
+      </div>
+    </div>
+
+    <!-- 8° GRADO -->
+    <div class="card-nivel">
+      <a href="grado8.html" class="card-main-link">
+        <span class="emoji-big">🌊</span>
+        <div class="grado">8° Grado</div>
+        <div class="rol">Arquitecto de Redes</div>
+        <div class="desc">Ondas, latencia y conversión analógico-digital.</div>
+        <span class="btn-entrar">🚀 Iniciar misión en casa</span>
+      </a>
+      <div class="resource-links">
+        <div class="resource-links-title">Descargas:</div>
+        <a href="pdf/grado8.pdf" download class="btn-resource btn-pdf-item">📄 Guía (PDF)</a>
+        <a href="img/infografia_8.png" target="_blank" class="btn-resource btn-img-item">🖼️ Infografía (PNG)</a>
+        <a href="audio/octavo.mp3" download class="btn-resource btn-audio-item">🎧 Podcast (MP3)</a>
+      </div>
+    </div>
+
+    <!-- 10° GRADO -->
+    <div class="card-nivel">
+      <a href="grado10.html" class="card-main-link">
+        <span class="emoji-big">🧠</span>
+        <div class="grado">10° Grado</div>
+        <div class="rol">Director de Gestión</div>
+        <div class="desc">SIG, IA, vulnerabilidad y plan comunitario.</div>
+        <span class="btn-entrar">🚀 Iniciar misión en casa</span>
+      </a>
+      <div class="resource-links">
+        <div class="resource-links-title">Descargas:</div>
+        <a href="pdf/grado10.pdf" download class="btn-resource btn-pdf-item">📄 Guía (PDF)</a>
+        <a href="img/infografia_10.png" target="_blank" class="btn-resource btn-img-item">🖼️ Infografía (PNG)</a>
+        <a href="audio/decimo.mp3" download class="btn-resource btn-audio-item">🎧 Podcast (MP3)</a>
+      </div>
+    </div>
+
   </div>
 
-  <div style="background:#e2f0f5; border-radius:1.2rem; padding:1rem 1.6rem; text-align:center; margin-top:0.5rem;">
-    📌 <strong>Recuerda:</strong> Cada estación es independiente. Puedes visitarlas en el orden que quieras y volver a esta página cuando desees.
+  <!-- BANNER: ESCUDO CONTRA LA DESINFORMACIÓN (NUEVO) -->
+  <div class="fake-news-banner">
+    <div class="fake-news-icon">🛡️</div>
+    <div class="fake-news-content">
+      <h3>Escudo contra la Desinformación (Fake News)</h3>
+      <p>
+        <strong>¡Importante!</strong> La ciencia actual <strong>NO puede predecir sismos</strong> con fecha y hora. Durante las emergencias, es común que circulen cadenas de WhatsApp o audios falsos anunciando "megaterremotos", lo cual solo genera pánico. Como estudiante de Tecnología e Informática, tu misión es romper estas cadenas de desinformación. <strong>Confía y comparte únicamente información de fuentes oficiales</strong> (como el Servicio Geológico Colombiano - SGC).
+      </p>
+    </div>
   </div>
 
-  <div class="footer">
-    <p>👨‍🏫 Tecnología e Informática · Institución Educativa Escuela Normal Superior Miguel de Cervantes Saavedra – Guacarí, Valle</p>
+  <!-- SECCIÓN DE PREGUNTAS FRECUENTES (FAQ) -->
+  <div class="faq-container">
+    <h3>❓ Preguntas Frecuentes y Ayuda</h3>
+    
+    <details class="faq-item">
+      <summary>¿Necesito conexión a Internet todo el tiempo?</summary>
+      <p>No. Puedes descargar las guías en PDF o tomar apuntes en tu cuaderno de Tecnología e Informática. Solo necesitas conexión momentánea para descargar el sitio, abrir la imagen o escuchar los podcasts.</p>
+    </details>
+
+    <!-- NUEVA PREGUNTA DE ACCESIBILIDAD -->
+    <details class="faq-item">
+      <summary>¿Qué pasa si no puedo reproducir o escuchar los Podcasts?</summary>
+      <p>¡No te preocupes! Pensando en la <strong>accesibilidad</strong> de todos, la información clave y las reflexiones que se discuten en los audios se encuentran detalladas dentro de la <strong>Guía en PDF</strong> de tu respectivo grado. Puedes leerlas a tu propio ritmo sin perderte de nada.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cómo debo entregar las actividades?</summary>
+      <p>Puedes realizarlas en tu cuaderno (físico) o en archivos digitales (fotos, PDF o documentos de texto). Se socializarán en la primera clase presencial cuando se autorice nuestro regreso a la Normal.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Puedo explorar módulos de otros grados?</summary>
+      <p>¡Sí! Cada estación es independiente. Si estás en 6° pero quieres explorar los temas de 8° o 10°, puedes hacerlo libremente. El aprendizaje y la curiosidad no tienen límites.</p>
+    </details>
   </div>
-</div>
+
+  <!-- PIE DE PÁGINA FINAL -->
+  <footer class="footer-index">
+    <p>© 2026 - Proyecto Académico Simulado</p>
+    <p>Diseñado para el aprendizaje en ciencia y tecnología ante emergencias.</p>
+  </footer>
+
 </body>
 </html>

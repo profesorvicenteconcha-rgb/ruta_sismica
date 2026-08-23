@@ -26,10 +26,13 @@
     .header h1 { font-size: 2.4rem; font-weight: 700; color: #004466; }
     .header h1 .badge { background: #0088b0; color: white; font-size: 1rem; padding: 0.2rem 1.2rem; border-radius: 40px; display: inline-block; margin-left: 0.5rem; }
     .header .sub { font-size: 1.15rem; color: #1f6888; font-weight: 500; }
+    
     .card { background: #f6faff; border-radius: 1.5rem; padding: 1.6rem 2rem; margin-bottom: 1.8rem; border-left: 6px solid #2f8db0; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
     .card.orange { border-left-color: #d97706; }
     .card.purple { border-left-color: #7c3aed; }
     .card.green { border-left-color: #059669; }
+    .card.slate { border-left-color: #475569; background: #f8fafc; } /* NUEVO ESTILO */
+
     h2 { font-size: 1.8rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem; color: #004466; }
     h3 { font-size: 1.2rem; margin: 1rem 0 0.4rem; color: #1a5f7a; }
     p { margin-bottom: 0.8rem; }
@@ -88,9 +91,62 @@
     border-radius: 30px;
 }
   
+    /* ----- BARRA DE NAVEGACIÓN SUPERIOR ----- */
+    .top-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -1rem;
+      margin-bottom: 2rem;
+      padding: 0.8rem 1.2rem;
+      background: #f4f8fb;
+      border-radius: 12px;
+      border: 1px solid #dce5ec;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-back {
+      text-decoration: none;
+      color: #1e4a72;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.2s;
+    }
+    .btn-back:hover {
+      transform: translateX(-5px);
+      color: #0b4f6c;
+    }
+    .btn-download-top {
+      text-decoration: none;
+      background: #d97706; 
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-download-top:hover {
+      background: #b45309;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.4);
+    }
+    @media (max-width: 550px) {
+      .top-nav-bar { flex-direction: column; align-items: stretch; text-align: center; }
+      .btn-back { justify-content: center; padding-bottom: 0.6rem; border-bottom: 1px solid #dce5ec; }
+      .btn-download-top { justify-content: center; }
+    }
 
   </style>
 </head>
+
 <body>
 <div class="container">
   <header class="header">
@@ -98,62 +154,73 @@
     <div class="sub">🔧 De la vibración al paquete de datos • T&I – Post-sismo 2026</div>
   </header>
 
-  <p style="margin-top: -0.8rem; margin-bottom: 1.5rem; font-size: 0.95rem;">
-    <a href="index.html" style="text-decoration: none; color: #004466; font-weight: 600;">← Volver al portal de exploración</a>
-  </p>
-
+  <!-- BARRA DE NAVEGACIÓN Y DESCARGA -->
+  <div class="top-nav-bar">
+    <a href="index.html" class="btn-back">← Volver al portal de exploración</a>
+    <a href="pdf/grado8.pdf" download class="btn-download-top">📄 Descargar Guía (PDF)</a>
+  </div>
 
   <div class="card">
     <h2>🧑‍🔧 ¡Hola, Arquitecto de Redes!</h2>
     <p>En séptimo grado viste la <strong>ruta de la alerta</strong>. Ahora, en octavo, vamos a abrir la "caja negra" de la tecnología. ¿Cómo es posible que un <strong>movimiento físico</strong> (la vibración del suelo) se convierta en un <strong>mensaje digital</strong> que viaja por antenas hasta tu celular?</p>
     <div class="highlight-box">
-      <strong>⚡ Concepto estrella:</strong> La <strong>conversión Analógico-Digital (ADC)</strong>. El acelerómetro de tu celular mide la aceleración en <strong>analógico</strong> (voltaje continuo), lo convierte a <strong>digital</strong> (números binarios) y lo envía como datos. ¡Así la tierra "habla" en ceros y unos!
+      <strong>⚡ Concepto estrella:</strong> La <strong>conversión Analógico-Digital (ADC)</strong>. El acelerómetro de tu celular mide la aceleración en <strong>analógico</strong> (voltaje continuo), lo convierte a <strong>digital</strong> (números binarios) y lo envía como paquetes de datos. ¡Así la tierra "habla" en ceros y unos!
     </div>
   </div>
 
   <div class="card orange">
     <h2>📐 Física de Ondas y Latencia</h2>
-    <p>Para diseñar una red de alerta, necesitas entender dos velocidades:</p>
+    <p>Para diseñar una red de alerta, necesitas entender y calcular dos velocidades compitiendo en una carrera:</p>
     <ul>
-      <li><strong>Velocidad de la Onda S (dañina):</strong> ~4 km/s en la corteza terrestre.</li>
-      <li><strong>Velocidad de la señal de radio (datos):</strong> ~300.000 km/s (fibra óptica/redes móviles).</li>
+      <li><strong>Velocidad de la Onda S (dañina):</strong> Viaja por la roca a <strong>~4 km/s</strong>.</li>
+      <li><strong>Velocidad de la señal de radio (datos):</strong> Viaja por el aire y la fibra óptica a la velocidad de la luz: <strong>~300,000 km/s</strong>.</li>
     </ul>
-    <p><strong>El desafío de la latencia:</strong> Si el epicentro está a 80 km de Guacarí, la onda S tarda <strong>20 segundos</strong> en llegar. La señal de datos tarda <strong>0.00027 segundos</strong> en recorrer esa distancia. <br> <strong>¡Esa es la ventana de oportunidad que aprovecha la alerta!</strong></p>
-    <div style="background:#fef3e2; border-radius:1rem; padding:0.8rem 1.4rem; margin:0.8rem 0;">
-      🤔 <strong>Pregunta de ingeniería:</strong> Si la señal viaja casi instantáneamente, ¿por qué a veces la alerta solo llega 5 o 10 segundos antes y no 20? (Pista: piensa en el <strong>tiempo de procesamiento</strong> y la <strong>detección de la onda P</strong>).
-    </div>
+    <p><strong>El desafío de la latencia:</strong> Si el epicentro está a 110 km de Guacarí, la onda S tarda aproximadamente <strong>27.5 segundos</strong> en llegar (110 ÷ 4). La señal de datos tarda apenas <strong>0.00037 segundos</strong> en recorrer esa distancia (110 ÷ 300,000). <br> <strong>¡Esta enorme diferencia de tiempo es la ventana de oportunidad que aprovecha la alerta para salvarte la vida!</strong></p>
+  </div>
+
+  <!-- ===== NUEVA TARJETA: ZONA CIEGA Y REDUNDANCIA ===== -->
+  <div class="card slate">
+    <h2 style="color: #334155;"><span class="emoji-big">🛑</span> El Límite Físico: Zona Ciega y Redundancia</h2>
+    <p>Como arquitecto de redes, debes saber que la tecnología tiene límites. Existen dos conceptos clave que debes dominar:</p>
+    <ul>
+      <li><strong>La Zona Ciega:</strong> Si una persona vive a solo 15 km del epicentro, la onda destructiva le llegará en menos de 4 segundos. Como el sistema tarda unos 4 o 5 segundos en procesar los datos en la nube, esa persona sentirá el temblor <em>antes</em> de que suene su celular. <strong>La tecnología no puede vencer al tiempo si estás muy cerca.</strong></li>
+      <li><strong>Redundancia de Red:</strong> ¿Qué pasa si el temblor rompe la fibra óptica de San José del Palmar en el primer segundo? El sistema utiliza <strong>Redundancia</strong>: no depende de una sola antena o un solo celular. Usa miles de sensores conectados a diferentes redes (Claro, Movistar, Tigo, Wi-Fi) para asegurar que el mensaje salga sí o sí.</li>
+    </ul>
   </div>
 
   <div class="card purple">
     <h2>🗺️ Topología de la Red de Sensores</h2>
-    <p>No basta con un solo sensor. El sistema usa una <strong>red distribuida</strong> (miles de celulares y estaciones oficiales).</p>
-    <p><strong>Tu misión (diseño):</strong> Dibuja un mapa conceptual o un esquema de red que muestre cómo los datos fluyen desde <strong>San José del Palmar</strong> (epicentro) hasta <strong>Guacarí</strong>. Incluye:</p>
+    <p>No basta con un solo sensor. El sistema usa una <strong>red distribuida</strong>.</p>
+    <p><strong>Tu misión (diseño):</strong> Dibuja en tu cuaderno un mapa conceptual o un esquema de red que muestre cómo los datos fluyen. Incluye:</p>
     <ul>
-      <li><strong>Nodos sensores:</strong> Celulares y estaciones sísmicas cercanas.</li>
-      <li><strong>Nodos de agregación:</strong> Servidores en la nube (Google/Android o Apple).</li>
-      <li><strong>Nodos de difusión:</strong> Antenas de telefonía (Cell Broadcast) en el Valle.</li>
+      <li><strong>Nodos sensores:</strong> Celulares cerca al epicentro (San José del Palmar).</li>
+      <li><strong>Nodos de agregación:</strong> Servidores en la nube (procesando el algoritmo).</li>
+      <li><strong>Nodos de difusión:</strong> Antenas de telefonía (Cell Broadcast) en Guacarí enviando el mensaje final.</li>
     </ul>
     <div class="reto-box">
-      <strong>📡 Reto de latencia:</strong> Supón que el procesamiento en la nube toma 2 segundos. Si el sensor detecta la onda P a los 3 segundos del sismo, y la distancia a Guacarí es de 80 km. ¿Cuántos segundos de alerta efectiva tendremos? (Usa la velocidad de la onda S: 4 km/s).
-      <p style="margin-top:0.6rem; background:#e8edf9; padding:0.4rem 0.8rem; border-radius:0.5rem;">💡 Fórmula: Tiempo de llegada de la S (20s) - (Tiempo de detección P + Tiempo de procesamiento + Tiempo de transmisión despreciable).</p>
+      <strong>📡 Reto matemático de latencia:</strong> Supón que el procesamiento del algoritmo en la nube toma <strong>2 segundos</strong>. Si el sensor en el epicentro detecta la onda primaria (P) a los <strong>3 segundos</strong> de iniciado el sismo, y la distancia a Guacarí es de 110 km (la onda S llega en 27.5s). <br><br>
+      <em>¿Cuántos segundos exactos de alerta efectiva (tiempo para agacharte) tendríamos en Guacarí?</em>
+      <p style="margin-top:0.6rem; background:#e8edf9; padding:0.6rem 1rem; border-radius:0.5rem; color: #1e3a8a;">
+        <strong>💡 Fórmula:</strong> Tiempo de llegada de la Onda S (27.5s) - [Tiempo de detección (3s) + Tiempo de procesamiento (2s) + Tiempo de red (~0s)]. <br><em>¡Calcula el resultado!</em>
+      </p>
     </div>
   </div>
 
   <div class="card green">
     <h2>⚙️ Proyecto: Sensor Virtual con Lógica</h2>
-    <p>Sin necesidad de hardware, puedes simular un sensor. Escribe en tu cuaderno un <strong>pseudocódigo</strong> o un diagrama de flujo que represente la lógica de un teléfono al detectar un temblor:</p>
+    <p>Sin necesidad de hardware, puedes simular un sensor. Escribe en tu cuaderno un <strong>pseudocódigo</strong> o un diagrama de flujo que represente la lógica de tu teléfono al detectar un temblor:</p>
     <ol>
-      <li><strong>Lectura:</strong> Leer el acelerómetro cada 0.1 segundos.</li>
-      <li><strong>Comparación:</strong> Si la aceleración supera un umbral (ej. > 0.5 g), activa la alerta.</li>
-      <li><strong>Envío:</strong> Empaqueta los datos (coordenadas, tiempo, magnitud estimada) y envíalos al servidor.</li>
+      <li><strong>Lectura:</strong> Leer el acelerómetro (sensor) cada 0.1 segundos.</li>
+      <li><strong>Comparación:</strong> Si la aceleración supera un umbral (ej. > 0.5 g), activa la alerta local.</li>
+      <li><strong>Envío (Red):</strong> Empaqueta los datos (coordenadas, tiempo, intensidad) y envíalos al servidor más cercano.</li>
     </ol>
-    <p><strong>Extensión:</strong> Si conoces Scratch o Python, intenta escribir un código sencillo que imprima "¡Alerta!" cuando una variable simulada supere un valor.</p>
+    <p><strong>Extensión para programadores:</strong> Si conoces Scratch o Python, intenta escribir un bloque de código sencillo (un <code>if / else</code>) que imprima "¡Alerta enviada al servidor!" cuando una variable simulada de vibración supere cierto valor.</p>
   </div>
 
   <div class="card" style="border-left-color: #b91c1c;">
     <h2>🧠 Cierre para tu Bitácora</h2>
-    <p>El terremoto no solo es geología, es una <strong>prueba de estrés para la infraestructura digital</strong>. Como arquitecto de redes, tu trabajo es garantizar que los datos fluyan más rápido que el desastre.</p>
-    <p style="font-size:1.1rem; font-weight:600; color:#004466;">🔭 La próxima vez que recibas una alerta, piensa en la cadena de <strong>sensores, bits y antenas</strong> que trabajaron para protegerte.</p>
+    <p>El terremoto no solo es un fenómeno geológico, es una <strong>prueba de estrés extrema para la infraestructura digital</strong> del país. Como arquitecto de redes, tu trabajo es garantizar que los datos fluyan más rápido que el desastre.</p>
+    <p style="font-size:1.1rem; font-weight:600; color:#004466;">🔭 La próxima vez que recibas una notificación rápida, piensa en la cadena de <strong>sensores, bits, redundancia y antenas</strong> que trabajaron perfectamente coordinados para protegerte.</p>
   </div>
 
   <!-- ===== INFOGRAFÍA: Más Rápido que el Sismo ===== -->
@@ -179,7 +246,6 @@
     </p>
 </div>
   
-
   <!-- PODCAST: GRADO 8° (Arquitecto - Color Diferenciado) -->
 <div class="podcast-section" style="background: linear-gradient(135deg, #2b8c8f 0%, #48c6ef 100%); margin-bottom: 20px; box-shadow: 0 4px 15px rgba(43, 140, 143, 0.3);">
     <div class="podcast-header">
@@ -203,9 +269,6 @@
         </audio>
     </div>
 </div>
-
-
-  
 
   <div class="card" style="border-left-color: #2f8db0; background: #eef6fc; margin-top: 2rem; padding: 1.5rem 2rem;">
   <h2 style="font-size: 1.4rem; color: #004466;">🔗 Explora otras estaciones</h2>
